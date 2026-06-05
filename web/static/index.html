@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Issue Resolution Framework Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glow-sphere main-glow"></div>
+    <div class="glow-sphere secondary-glow"></div>
+
+    <header class="app-header">
+        <div class="logo-container">
+            <span class="logo-icon">▲</span>
+            <h1>Go Issue Resolution Framework</h1>
+        </div>
+        <div class="status-badge" id="system-status">System Idle</div>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- Configuration & Controls Section -->
+        <section class="card control-card">
+            <h2>Configuration Control</h2>
+            <form id="solver-form">
+                <div class="form-group">
+                    <label for="repo_path">Local Repository Path</label>
+                    <input type="text" id="repo_path" placeholder="e.g. ./demo_repos/gin" required value="./demo_repos/gin">
+                </div>
+                <div class="form-group">
+                    <label for="provider">Engine Backend</label>
+                    <select id="provider">
+                        <option value="mock">(Recommended) Mock / Simulation Mode</option>
+                        <option value="openai">OpenAI Backend (GPT-4o)</option>
+                        <option value="anthropic">Anthropic Backend (Claude 3.5 Sonnet)</option>
+                        <option value="gemini">Google Gemini Backend (Gemini 2.5 Flash)</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="model">Model Option (Optional)</label>
+                        <input type="text" id="model" placeholder="Default model for backend">
+                    </div>
+                    <div class="form-group">
+                        <label for="api_key">API Key (Optional)</label>
+                        <input type="password" id="api_key" placeholder="Enter API Key">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="issue_title">GitHub Issue Title</label>
+                    <input type="text" id="issue_title" placeholder="e.g. Enforce custom writer in RecoveryWithWriter" required value="Enforce custom writer in RecoveryWithWriter">
+                </div>
+                <div class="form-group">
+                    <label for="issue_desc">GitHub Issue Description</label>
+                    <textarea id="issue_desc" rows="4" placeholder="Describe the problem, behavior, and stack traces here..." required>The gin-gonic/gin recovery middleware doesn't respect custom io.Writer values passed to RecoveryWithWriter when no custom recovery handler function is explicitly provided, falling back to gin.DefaultWriter.</textarea>
+                </div>
+                <button type="submit" class="btn-primary" id="btn-run">Launch Issue Solver Workflow</button>
+            </form>
+        </section>
+
+        <!-- Multi-Agent Flow graph -->
+        <section class="card graph-card">
+            <h2>Active Workflow Map</h2>
+            <div class="workflow-graph">
+                <div class="agent-node active" id="node-planner">
+                    <div class="node-indicator"></div>
+                    <div class="node-title">Planner Module</div>
+                    <div class="node-desc">Analyzing & Planning</div>
+                </div>
+                <div class="node-connector"></div>
+                <div class="agent-node" id="node-explorer">
+                    <div class="node-indicator"></div>
+                    <div class="node-title">Explorer Module</div>
+                    <div class="node-desc">Codebase Search</div>
+                </div>
+                <div class="node-connector"></div>
+                <div class="agent-node" id="node-coder">
+                    <div class="node-indicator"></div>
+                    <div class="node-title">Coder Module</div>
+                    <div class="node-desc">Source Editing</div>
+                </div>
+                <div class="node-connector"></div>
+                <div class="agent-node" id="node-tester">
+                    <div class="node-indicator"></div>
+                    <div class="node-title">Tester Module</div>
+                    <div class="node-desc">Validation & Testing</div>
+                </div>
+                <div class="node-connector"></div>
+                <div class="agent-node" id="node-reviewer">
+                    <div class="node-indicator"></div>
+                    <div class="node-title">Reviewer Module</div>
+                    <div class="node-desc">Diff Verification</div>
+                </div>
+                <div class="node-connector"></div>
+                <div class="agent-node" id="node-pr">
+                    <div class="node-indicator"></div>
+                    <div class="node-title">PR Gen Module</div>
+                    <div class="node-desc">Summary Generation</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Terminal logs -->
+        <section class="card console-card">
+            <h2>Real-time Workflow Log Stream</h2>
+            <div class="console-box" id="console-stream">
+                <div class="console-line system-line">[System] Welcome. Select configuration and click "Launch Issue Solver Workflow" to start.</div>
+            </div>
+        </section>
+
+        <!-- Detail Results tabs -->
+        <section class="card results-card">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="tab-planner">Plan</button>
+                <button class="tab-btn" data-tab="tab-explorer">Explorer Findings</button>
+                <button class="tab-btn" data-tab="tab-coder">Code Diff</button>
+                <button class="tab-btn" data-tab="tab-tester">Test Summary</button>
+                <button class="tab-btn" data-tab="tab-pr">PR Draft</button>
+            </div>
+            <div class="tabs-content">
+                <div class="tab-panel active" id="tab-planner">
+                    <div class="placeholder-text">Implementation plan details will appear here once the Planner Module runs.</div>
+                </div>
+                <div class="tab-panel" id="tab-explorer">
+                    <div class="placeholder-text">Repository search structures and file locations will show here.</div>
+                </div>
+                <div class="tab-panel" id="tab-coder">
+                    <div class="placeholder-text">Target code diffs and file edits will be rendered here.</div>
+                </div>
+                <div class="tab-panel" id="tab-tester">
+                    <div class="placeholder-text">Test results and compiler verification outputs will appear here.</div>
+                </div>
+                <div class="tab-panel" id="tab-pr">
+                    <div class="placeholder-text">Generated Pull Request titles, descriptions, and summaries will be written here.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Built with Vanilla HTML/CSS/JS for Go Issue Resolution Framework &copy; 2026</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
