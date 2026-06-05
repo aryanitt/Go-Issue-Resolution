@@ -168,3 +168,18 @@ class FormatCodeTool(BaseTool):
 
 ### Supporting a New Backend Client
 To support a new backend provider, update `core/llm.py`'s `generate` method to call your provider's custom processing engine.
+
+---
+
+## 📷 Screenshots
+
+Here is a visual walkthrough of the local web dashboard in action:
+
+### 1. Configuration Interface
+![Configuration Interface](assets/dashboard_setup.png)
+
+### 2. Live Process Execution and Code Diff
+![Live Execution and Diff](assets/dashboard_workflow.png)
+
+### 3. Verification Test logs
+![Verification Test Logs](assets/dashboard_test_summary.png)
